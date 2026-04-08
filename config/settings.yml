@@ -1,0 +1,43 @@
+app:
+  title: "DoctorAgent DeepLiterature Inference"
+  language: "zh"
+  timezone: "Asia/Shanghai"
+
+doctor_agent:
+  backend: "transformers-local" # final doctoragent model, recommended
+  model_path: "${DOCTOR_AGENT_MODEL_PATH}"
+  device: "${DOCTOR_AGENT_DEVICE}"
+  max_new_tokens: 512
+  temperature: 0.2
+  top_p: 0.9
+  max_turns: 6
+  force_final_on_max_turns: true
+  show_reasoning: false
+  openai_compatible:
+    api_url: "${DOCTOR_AGENT_API_URL}"
+    api_key: "${DOCTOR_AGENT_API_KEY}"
+    model_name: "${DOCTOR_AGENT_API_MODEL}"
+
+coordinator_agent:
+  backend: "openai-compatible" # planner / evidence / summary agents
+  model_path: "${COORDINATOR_AGENT_MODEL_PATH}"
+  device: "${COORDINATOR_AGENT_DEVICE}"
+  max_new_tokens: 1024
+  temperature: 0.2
+  top_p: 0.9
+  openai_compatible:
+    api_url: "${COORDINATOR_AGENT_API_URL}"
+    api_key: "${COORDINATOR_AGENT_API_KEY}"
+    model_name: "${COORDINATOR_AGENT_API_MODEL}"
+
+evidence:
+  enabled: true
+  max_results_per_provider: 3
+  providers:
+    - "pubmed"
+    - "serpapi"
+  serpapi:
+    api_url: "https://serpapi.com/search"
+    api_key: "${SERPAPI_API_KEY}"
+    gl: "us"
+    hl: "en"
